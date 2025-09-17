@@ -1,0 +1,416 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ko"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;리멤버 커넥트: 'N인의 전문가' 큐레이션 콘텐츠 기획안&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Chosen Palette: Warm Neutrals (Slate, Beige, Muted Teal) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Application Structure Plan: The application uses a single-page, vertical scrolling layout to present the content plan as a narrative. It starts with the core problem/solution (Hero), details the objectives and concept, then provides an interactive demonstration of the final product. This demo uses a tab-like button navigation for different industry themes. Clicking a theme dynamically updates both the qualitative text (expert quotes) and a quantitative visualization (Chart.js chart). This structure was chosen to make the abstract plan tangible and engaging for stakeholders, allowing them to 'experience' the proposed content. The design concludes by visualizing the expected impact and outlining the participation process, creating a comprehensive and persuasive pitch. --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Visualization &amp; Content Choices: Report Info: Project goals -&gt; Goal: Inform -&gt; Presentation: Thematic cards with icons -&gt; Interaction: Static, clear presentation. Report Info: 5 content themes with expert opinions -&gt; Goal: Demonstrate &amp; Compare -&gt; Presentation: Dynamic text blocks and a corresponding Chart.js Doughnut Chart for each theme -&gt; Interaction: User clicks theme buttons, which triggers JS to update content and redraw the chart, showing different data facets -&gt; Justification: This interactive simulation makes the content concept concrete and shows how data can support expert insights. Report Info: Expected Effects -&gt; Goal: Synthesize Impact -&gt; Presentation: Chart.js Radar Chart -&gt; Interaction: Hover tooltips -&gt; Justification: A radar chart effectively displays the multi-dimensional positive outcomes of the project. Report Info: Participation Process -&gt; Goal: Organize &amp; Instruct -&gt; Presentation: A numbered, horizontal process flow diagram -&gt; Method: HTML/CSS with Tailwind Flexbox -&gt; Justification: A simple visual diagram is the clearest way to explain a sequence of actions. --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Noto Sans KR', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #F8F7F4;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #334155;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.theme-button {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.theme-button.active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #14B8A6;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-2px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.chart-container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 400px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-left: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-right: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 300px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-height: 400px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@media (min-width: 768px) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.chart-container {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>height: 350px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card-hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.3s ease, box-shadow 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card-hover:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-5px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="antialiased"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="bg-white shadow-sm sticky top-0 z-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="container mx-auto px-6 py-4 flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-2xl font-bold text-slate-800"&gt;Remember Connect&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-xl font-medium text-teal-600"&gt;'N인의 전문가' 기획안&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main class="container mx-auto px-6 py-8 md:py-12"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section class="text-center mb-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4 leading-tight"&gt;전문가들의 집단 지성, &lt;br class="md:hidden"&gt;콘텐츠가 되다&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-lg text-slate-600 max-w-3xl mx-auto"&gt;리멤버 커넥트의 핵심 자산인 '전문가 프로필'을 활용하여, 사용자 참여를 유도하고 플랫폼을 활성화하는 새로운 큐레이션 콘텐츠, 'N인의 전문가'를 제안합니다.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="goals" class="mb-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid md:grid-cols-3 gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-8 rounded-xl shadow-md card-hover"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-3xl mb-4"&gt;💡&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-slate-800 mb-2"&gt;신뢰도 &amp; 흥미 확보&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-slate-600"&gt;여러 전문가의 검증된 인사이트를 '말랑말랑한' 워딩으로 가공하여 누구나 흥미롭게 소비할 수 있는 고신뢰성 콘텐츠를 제공합니다.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-8 rounded-xl shadow-md card-hover"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-3xl mb-4"&gt;🚀&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-slate-800 mb-2"&gt;사용자 참여 유도&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-slate-600"&gt;콘텐츠 참여 기회를 통해 전문가들의 자발적인 프로필 등록 및 업데이트를 독려하고, 플랫폼의 핵심 자산을 강화합니다.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-8 rounded-xl shadow-md card-hover"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-3xl mb-4"&gt;📈&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-slate-800 mb-2"&gt;플랫폼 활성화&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-slate-600"&gt;주기적인 콘텐츠 발행으로 방문 동기를 부여하고, 높은 공유율을 통해 신규 사용자의 유입을 적극적으로 유도합니다.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white rounded-2xl shadow-lg p-8 md:p-12 mb-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section id="interactive-demo"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-center mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-3"&gt;콘텐츠 테마 미리보기&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-lg text-slate-600 max-w-3xl mx-auto"&gt;아래 5가지 테마를 클릭하여 각 산업별 전문가들의 2025년 예측과 관련 데이터를 살펴보세요. 이 섹션은 제안된 콘텐츠가 어떻게 보이고 작동하는지 보여주는 대화형 데모입니다.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="theme-nav" class="flex flex-wrap justify-center gap-2 md:gap-4 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid lg:grid-cols-5 gap-8 items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="content-display" class="lg:col-span-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 id="content-title" class="text-2xl md:text-3xl font-bold text-slate-800 mb-2"&gt;&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p id="content-intro" class="text-slate-600 mb-6"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="content-body" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="chart-display" class="lg:col-span-2 w-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="chart-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;canvas id="themeChart"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p id="chart-description" class="text-center text-sm text-slate-500 mt-2"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="effects" class="mb-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">             </span>&lt;div class="text-center mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-3"&gt;기대 효과&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-lg text-slate-600 max-w-3xl mx-auto"&gt;'N인의 전문가' 콘텐츠 발행을 통해 플랫폼 전반에 걸쳐 유도할 수 있는 긍정적인 효과를 시각화했습니다.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-white rounded-2xl shadow-lg p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="chart-container" style="max-width: 500px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;canvas id="effectsChart"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="how-it-works"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-center mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-3"&gt;참여 방법&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-lg text-slate-600 max-w-3xl mx-auto"&gt;전문가님의 인사이트가 리멤버 커넥트의 귀중한 콘텐츠가 됩니다.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">             </span>&lt;div class="grid md:grid-cols-3 gap-4 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center flex-col p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-16 h-16 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center text-2xl font-bold mb-4"&gt;1&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-bold text-lg mb-2"&gt;프로필 등록/업데이트&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-slate-500"&gt;리멤버 커넥트에 최신 정보로 프로필을 채워주세요.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="hidden md:flex items-center justify-center text-slate-400 text-4xl"&gt;→&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;div class="flex items-center flex-col p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-16 h-16 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center text-2xl font-bold mb-4"&gt;2&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-bold text-lg mb-2"&gt;콘텐츠 참여 제안&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-slate-500"&gt;테마에 적합한 전문가님께 리멤버가 질문을 전달합니다.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="hidden md:flex items-center justify-center text-slate-400 text-4xl"&gt;→&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;div class="flex items-center flex-col p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-16 h-16 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center text-2xl font-bold mb-4"&gt;3&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-bold text-lg mb-2"&gt;인사이트 공유 및 발행&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-slate-500"&gt;답변을 바탕으로 콘텐츠가 발행되고 프로필이 함께 소개됩니다.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer class="bg-slate-800 text-white mt-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="container mx-auto px-6 py-8 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;&amp;copy; 2025 Remember Connect. All rights reserved.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-sm text-slate-400 mt-2"&gt;본 페이지는 콘텐츠 기획안을 시각화한 대화형 웹 애플리케이션입니다.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const contentData = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tech: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title: "우리동네 '테크 슈퍼스타'의 다음 행선지는 어디?",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>intro: "예측 불가능한 시장 상황 속에서도, 테크 전문가들은 이미 다음 수를 준비하고 있습니다. 리멤버 커넥트에 등록된 개발자, 투자자, PM, CEO 들이 말하는 2025년 테크 시장의 핵심 키워드는 무엇일까요?",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>body: [</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ keyword: "'AI 개발의 대중화와 역할 변화'", quote: "이젠 코딩 실력보다 '어떤 문제를 풀까'가 더 중요해졌습니다.", author: "A님 (SaaS 개발자)" },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ keyword: "'생성형 AI의 수익화 경쟁'", quote: "새로운 모델 개발보다, 기존 AI를 활용해 실용적인 서비스를 만드는 곳에 투자 기회가 있습니다.", author: "B님 (VC 투자자)" },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ keyword: "'데이터 투명성 및 AI 윤리'", quote: "결국 기술은 사람에게 신뢰를 줘야 합니다. AI 모델의 윤리적 문제와 관련 규제 대비가 중요해질 겁니다.", author: "C님 (데이터 사이언티스트)" },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ keyword: "'하이퍼오토메이션의 확산'", quote: "단순 반복 업무를 넘어, 복잡한 비즈니스 프로세스까지 자동화하는 솔루션이 시장을 주도할 것입니다.", author: "D님 (솔루션 아키텍트)" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>chart: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>labels: ['AI/ML', 'SaaS', '데이터/보안', '클라우드', '기타'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>data: [45, 25, 15, 10, 5],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>description: "2025년 테크 전문가 관심 분야 (설문 기반)"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>marketing: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title: "마케터가 가장 궁금해하는 '요즘 MZ'는 누구?",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>intro: "알파 세대와 Z 세대를 관통하는 새로운 소비 트렌드는 무엇일까요? 2025년, 마케터들이 주목해야 할 핵심 고객 경험과 채널 전략을 알아봅니다.",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>body: [</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ keyword: "'초개인화와 AI 기반 추천'", quote: "AI를 통해 고객의 숨은 니즈까지 파악하고, 마치 1:1로 대화하는 듯한 마케팅이 필수가 될 겁니다.", author: "E님 (퍼포먼스 마케터)" },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ keyword: "'숏폼 콘텐츠와 상호작용'", quote: "단순히 보기만 하는 콘텐츠는 끝났습니다. 소비자가 직접 참여하고 재창조하는 숏폼 챌린지가 대세입니다.", author: "F님 (콘텐츠 마케터)" },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ keyword: "'진정성 있는 브랜딩'", quote: "MZ세대는 가치 소비를 지향합니다. 친환경, 사회적 책임 등 브랜드의 진정성이 구매의 기준이 됩니다.", author: "G님 (브랜드 매니저)" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>chart: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>labels: ['숏폼', 'AI 개인화', '커뮤니티', '라이브 커머스'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>data: [40, 30, 20, 10],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>description: "2025년 마케팅 예산 집중 분야 (전망)"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ecommerce: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title: "'이커머스' 세계를 휩쓰는 이들의 비밀병기는?",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>intro: "더 빠르게, 더 생생하게, 더 똑똑하게. 배송 전쟁을 넘어 새로운 고객 경험으로 승부하는 이커머스 강자들의 2025년 전략을 들어봅니다.",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>body: [</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ keyword: "'라이브 커머스의 진화'", quote: "단순 판매를 넘어 엔터테인먼트와 결합된 라이브 쇼핑이 충성 고객을 만드는 핵심 채널이 될 것입니다.", author: "H님 (플랫폼 MD)" },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ keyword: "'지속가능성과 리커머스'", quote: "중고 거래를 넘어 '가치 있는 재사용'을 추구하는 리커머스 시장이 폭발적으로 성장할 겁니다.", author: "I님 (스타트업 CEO)" },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ keyword: "'퀵커머스와 도심 물류'", quote: "30분 내 배송을 위한 MFC(도심형 물류센터) 경쟁이 더욱 치열해지며, 배송 경험이 곧 브랜드가 됩니다.", author: "J님 (물류 전문가)" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>chart: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>labels: ['라이브 커머스', '퀵커머스', '리커머스', 'D2C'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>data: [35, 30, 20, 15],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>description: "2025년 이커머스 성장 동력 (시장 분석)"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>hr: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title: "우리 회사 '일잘러'는 어떤 생각을 할까?",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>intro: "최고의 인재들은 더 이상 연봉만으로 움직이지 않습니다. 그들의 마음을 사로잡고 성장을 돕는 2025년 HR 트렌드를 짚어봅니다.",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>body: [</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ keyword: "'직무 중심에서 스킬 중심으로'", quote: "어떤 직무를 했는가보다, 어떤 스킬을 가졌는지가 중요합니다. 스킬 기반의 채용과 보상 시스템이 필요해요.", author: "K님 (HR 전문가)" },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ keyword: "'직원 경험(EX) 플랫폼'", quote: "채용부터 퇴사까지 모든 과정을 데이터로 관리하고 개선하는 EX 플랫폼 도입이 기업 경쟁력이 될 겁니다.", author: "L님 (인사팀장)" },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ keyword: "'하이브리드 워크 최적화'", quote: "사무실은 협업의 공간, 집은 집중의 공간으로. 유연하지만 체계적인 하이브리드 근무 정책이 핵심입니다.", author: "M님 (조직문화 담당자)" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>chart: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>labels: ['유연 근무', '성장/교육', '성과/보상', '조직 문화'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>data: [40, 25, 20, 15],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>description: "핵심 인재가 이직 시 가장 중요하게 고려하는 요소"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>healthcare: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title: "헬스케어, '아프지 않은' 사람들이 더 주목하는 이유",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>intro: "치료에서 예방으로, 병원에서 일상으로. 디지털 기술과 만나 개인의 삶에 깊숙이 파고드는 2025년 바이오 헬스케어 시장의 변화를 예측합니다.",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>body: [</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ keyword: "'디지털 치료기기(DTx)'의 부상", quote: "앱이나 게임 형태의 소프트웨어가 질병을 예방하고 치료하는 시대가 본격적으로 열릴 것입니다.", author: "N님 (디지털 헬스케어 투자자)" },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ keyword: "'AI 기반 예측 진단'", quote: "건강검진 데이터와 생활 습관을 AI로 분석해 미래 질병 가능성을 예측하고 관리하는 서비스가 각광받을 겁니다.", author: "O님 (의료 AI 개발자)" },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ keyword: "'개인 맞춤형 웰니스'", quote: "유전자 정보, 웨어러블 데이터 등을 기반으로 개인에게 최적화된 영양제와 운동 프로그램을 추천하는 시장이 커집니다.", author: "P님 (헬스케어 PM)" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>chart: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>labels: ['예방/관리', '진단', '치료', '사후관리'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>data: [50, 25, 15, 10],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>description: "2025년 디지털 헬스케어 시장 관심도"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const themeNav = document.getElementById('theme-nav');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const contentTitle = document.getElementById('content-title');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const contentIntro = document.getElementById('content-intro');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const contentBody = document.getElementById('content-body');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const chartDescription = document.getElementById('chart-description');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let currentChart = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let currentActiveButton = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const themeMapping = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tech: "IT/테크",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>marketing: "마케팅",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ecommerce: "이커머스",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>hr: "HR",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>healthcare: "바이오/헬스케어"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>function updateContent(themeKey) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const data = contentData[themeKey];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!data) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (currentActiveButton) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>currentActiveButton.classList.remove('active');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const newActiveButton = document.querySelector(`[data-theme='${themeKey}']`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (newActiveButton) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>newActiveButton.classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>currentActiveButton = newActiveButton;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>contentTitle.textContent = data.title;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>contentIntro.textContent = data.intro;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>contentBody.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data.body.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const div = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>div.className = 'bg-slate-50 p-4 rounded-lg border border-slate-200';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>div.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="font-bold text-teal-700"&gt;${item.keyword}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;blockquote class="text-slate-600 mt-1 pl-2 border-l-2 border-teal-300"&gt;"${item.quote}"&lt;/blockquote&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-right text-sm text-slate-500 mt-2"&gt;- ${item.author}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>contentBody.appendChild(div);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateChart(data.chart);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>function updateChart(chartData) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const ctx = document.getElementById('themeChart').getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (currentChart) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>currentChart.destroy();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>chartDescription.textContent = chartData.description;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>currentChart = new Chart(ctx, {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type: 'doughnut',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>labels: chartData.labels,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>datasets: [{</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>label: '비중',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>data: chartData.data,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>backgroundColor: [</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>'rgba(20, 184, 166, 0.7)',</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>'rgba(15, 118, 110, 0.7)',</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>'rgba(14, 165, 233, 0.7)',</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>'rgba(56, 189, 248, 0.7)',</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>'rgba(100, 116, 139, 0.7)',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>borderColor: [</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>'rgba(20, 184, 166, 1)',</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>'rgba(15, 118, 110, 1)',</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>'rgba(14, 165, 233, 1)',</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>'rgba(56, 189, 248, 1)',</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>'rgba(100, 116, 139, 1)',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>borderWidth: 1</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>options: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>responsive: true,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>maintainAspectRatio: false,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>plugins: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>legend: {</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>position: 'bottom',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>tooltip: {</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>callbacks: {</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>label: function(context) {</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>let label = context.label || '';</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>if (label) {</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>label += ': ';</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>if (context.parsed !== null) {</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>label += context.parsed + '%';</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>return label;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>Object.keys(contentData).forEach(key =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const button = document.createElement('button');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>button.textContent = themeMapping[key] || key;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>button.dataset.theme = key;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>button.className = 'theme-button px-4 py-2 md:px-6 md:py-3 text-sm md:text-base bg-white border border-slate-300 rounded-full text-slate-700 font-medium hover:bg-teal-50';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>button.addEventListener('click', () =&gt; updateContent(key));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>themeNav.appendChild(button);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const effectsCtx = document.getElementById('effectsChart').getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>new Chart(effectsCtx, {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type: 'radar',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>labels: ['콘텐츠 공유율(바이럴)', '신규 프로필 유입', '플랫폼 방문율', '플랫폼 신뢰도', '사용자 참여도'],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>datasets: [{</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>label: '기대 효과',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>data: [85, 75, 80, 95, 70],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>fill: true,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>backgroundColor: 'rgba(20, 184, 166, 0.2)',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>borderColor: 'rgb(20, 184, 166)',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>pointBackgroundColor: 'rgb(20, 184, 166)',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>pointBorderColor: '#fff',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>pointHoverBackgroundColor: '#fff',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>pointHoverBorderColor: 'rgb(20, 184, 166)'</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>options: {</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>responsive: true,</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>maintainAspectRatio: false,</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>scales: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>r: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>angleLines: { display: false },</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>suggestedMin: 0,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>suggestedMax: 100,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>pointLabels: {</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>font: {</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>size: 14</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>plugins: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>legend: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>display: false</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateContent('tech');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
